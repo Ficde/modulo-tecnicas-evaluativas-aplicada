@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espacio de Repaso - FICDE</title>
+    <title>Espacio de Repaso - MOD TÉCNICAS EVALUATIVAS EN MASOTERAPIA APLICADA</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -100,6 +100,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
+            justify-content: center;
         }
 
         .block-card {
@@ -110,6 +111,8 @@
             transition: all 0.3s ease;
             position: relative;
             border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
         }
 
         .block-card:hover {
@@ -128,7 +131,14 @@
 
         .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
 
-        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .activity-screen {
             display: none;
@@ -158,6 +168,9 @@
             margin-top: 20px;
             position: relative;
             text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .tutor-bubble::after {
@@ -191,7 +204,14 @@
 
         .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
 
-        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .student-input {
             width: 100%;
@@ -336,7 +356,7 @@
 </head>
 
 <body>
-    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <!-- AUDIOS MP3 -->
     <audio id="bgMusic" loop preload="auto">
         <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
     </audio>
@@ -363,7 +383,7 @@
                 <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
                 <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
             </div>
-            <div class="module-tag">Modulo Técnicas evaluativas Aplicada
+            <div class="module-tag">Módulo: TÉCNICAS EVALUATIVAS EN MASOTERAPIA APLICADA</div>
         </header>
 
         <div id="selectionScreen">
@@ -379,25 +399,25 @@
                 <div class="block-card" onclick="startModule('sintesis')">
                     <div class="block-icon">🧠</div>
                     <div class="block-title">Síntesis</div>
-                    <div class="block-desc">Presenta los conceptos fundamentales de las técnicas evaluativas en masoterapia, su propósito, componentes y aplicación a lo largo del tratamiento.</div>
+                    <div class="block-desc">concepto de evaluación, evaluación inicial, técnicas manuales, movilidad articular, técnicas de masaje, bienestar emocional, ficha técnica, instrumentos, rúbrica y análisis de datos.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('analisis')">
                     <div class="block-icon">🔍</div>
                     <div class="block-title">Análisis Crítico</div>
-                    <div class="block-desc">Analiza de forma reflexiva la importancia de la evaluación, sus consecuencias clínicas y su rol en una práctica segura y eficaz.</div>
+                    <div class="block-desc">límites diagnósticos, evidencia en dolor lumbar, mitos post-ejercicio, selección de herramientas, ficha médica, señales no verbales, cuidados térmicos y sesgos.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('escenarios')">
                     <div class="block-icon">🎬</div>
                     <div class="block-title">Escenarios</div>
-                    <div class="block-desc">Aplica las técnicas evaluativas a situaciones reales de consulta, observación, palpación y seguimiento del paciente.</div>
+                    <div class="block-desc">alarma post-sesión, deportista y lactato, lumbalgia, ansiedad médica, admisión con osteoporosis, adherencias miofasciales, reacción en camilla, frío/calor y encuesta.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('practica')">
                     <div class="block-icon">⚡</div>
                     <div class="block-title">Práctica</div>
-                    <div class="block-desc">Integra anamnesis, observación, palpación y seguimiento en ejercicios prácticos orientados a una intervención responsable y personalizada.</div>
+                    <div class="block-desc">admisión inicial, exploración física y ROM, palpación y percusión, control en vivo, instrumentos, cierre y registro, autocuidado térmico, limpieza de datos, informe y rúbrica.</div>
                 </div>
             </div>
         </div>
@@ -448,7 +468,7 @@
 
         function unlockAudio() {
             if (audioUnlocked) return;
-            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+            Object.values(audioFiles).forEach(a => {
                 a.volume = 0;
                 const p = a.play();
                 if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
@@ -494,609 +514,549 @@
 
         // ===== NORMALIZACIÓN DE TEXTO =====
         function normalizar(txt) {
-            return txt
-                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-                .toLowerCase();
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         }
 
-        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
-const modules = {
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: "Evaluación en masoterapia",
+                    title: "Concepto e importancia de la valoración integral",
+                    instruction: "Define qué es la evaluación de la técnica de masaje y qué permite lograr antes, durante y después de cada sesión.",
+                    tutor: "Considera cómo se recopilan datos sobre expectativas del usuario y cómo se adapta la intervención manual.",
+                    explanation: "La evaluación registra expectativas y verifica la tolerancia para ajustar la sesión según la comodidad del cliente.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["evalua", "tolera", "comodi", "regist", "expect", "verifi", "ajusta", "sesion", "segun", "client"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: "Valoración inicial",
+                    title: "Anamnesis, observación postural y palpación",
+                    instruction: "Describe los tres pilares que componen la evaluación inicial del cliente antes de iniciar las maniobras.",
+                    tutor: "Agrupa la entrevista sobre historial y estilo de vida, el análisis de asimetrías y la exploración táctil de tejidos.",
+                    explanation: "La anamnesis, la observación postural y la palpación detectan desequilibrios, puntos gatillo y estado tisular.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["anamne", "postur", "palpac", "observ", "detect", "desequ", "puntos", "gatill", "estado", "tisula"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Técnicas manuales evaluativas",
+                    title: "Uso de percusión, presión y pruebas físicas",
+                    instruction: "Selecciona las tres afirmaciones correctas sobre las técnicas manuales y físicas empleadas para valorar al cliente.",
+                    items: [
+                        { text: "Percusión con golpeteos suaves y rítmicos para evaluar respuesta muscular y estimular la circulación", correct: true },
+                        { text: "Presión aplicada para identificar áreas de tensión, puntos gatillo o bandas tensas", correct: true },
+                        { text: "Prueba de resistencia muscular para valorar la fuerza del cliente en diferentes direcciones", correct: true },
+                        { text: "Radiografía ósea directa ejecutada manualmente por el masoterapeuta sin orden médica", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca el estímulo rítmico de la percusión, la detección de bandas con presión y la prueba de fuerza.",
+                    explanation: "Combinar percusión, presión y prueba de resistencia permite valorar tejidos blandos y fuerza muscular."
+                },
+                {
+                    type: 'text',
+                    badge: "Movilidad articular",
+                    title: "Variantes activa, pasiva y activa asistida",
+                    instruction: "Clasifica los tres tipos de movilidad articular según el grado de participación voluntaria y ayuda externa.",
+                    tutor: "Compara el movimiento autónomo sin apoyo, el desplazamiento por fuerza externa y la combinación de ambos.",
+                    explanation: "La movilidad activa es voluntaria, la pasiva usa fuerza externa y la asistida combina esfuerzo con ayuda.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["activa", "pasiva", "asisti", "movili", "volunt", "fuerza", "extern", "combin", "esfuer", "ayuda"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Técnicas de masaje",
+                    title: "Modalidades manuales básicas y su nomenclatura",
+                    instruction: "Completar la frase<br><br>El masaje terapéutico combina deslizamiento suave llamado __________, amasamiento denominado __________ y percusión o __________, sumando variantes como tejido profundo y liberación miofascial.",
+                    blanks: ["effleurage", "petrissage", "tapotement"],
+                    tutor: "Recuerda los términos franceses clásicos que acompañan al roce, el amasamiento y los golpeteos rítmicos.",
+                    explanation: "Integrar effleurage, petrissage y tapotement junto con liberación miofascial ordena las técnicas manuales."
+                },
+                {
+                    type: 'text',
+                    badge: "Bienestar psicológico",
+                    title: "Respuesta neuroquímica y emocional al masaje",
+                    instruction: "Expone cómo influye la masoterapia sobre los neurotransmisores, las hormonas del estrés y el estado de ánimo.",
+                    tutor: "Observa qué sustancias ligadas a la felicidad aumentan y qué hormonas asociadas al miedo disminuyen.",
+                    explanation: "El masaje eleva serotonina y dopamina mientras reduce cortisol, aliviando estrés, fatiga y ansiedad.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["seroto", "cortis", "ansied", "masaje", "eleva", "dopami", "mientr", "reduce", "alivia", "estres"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Ficha técnica y registro",
+                    title: "Secciones esenciales de la ficha e historial del cliente",
+                    instruction: "Identifica los tres apartados fundamentales que integran una ficha técnica e historial completo en masoterapia.",
+                    items: [
+                        { text: "Datos generales del cliente incluyendo profesión, fecha de nacimiento y contacto", correct: true },
+                        { text: "Datos médicos y estado de salud como alergias, prótesis, embarazo, diabetes o cardiopatías", correct: true },
+                        { text: "Hábitos de vida y exploración visual-manual detallando sueño, deporte y puntos dolorosos", correct: true },
+                        { text: "Contraseñas bancarias personales del usuario para facturar servicios anuales automáticos", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa filiación, antecedentes médicos de riesgo y hábitos cotidianos con hallazgos exploratorios.",
+                    explanation: "Registrar datos generales, estado de salud y hábitos en la ficha garantiza una práctica segura."
+                },
+                {
+                    type: 'text',
+                    badge: "Instrumentos complementarios",
+                    title: "Ganchos, rodillos, maderoterapia, neuropercutores y bandas",
+                    instruction: "Caracteriza la función específica de los cinco instrumentos utilizados como apoyo en la terapia manual.",
+                    tutor: "Relaciona cada herramienta con su objetivo: fascia, frío-calor, madera, alta frecuencia nerviosa y compresión elástica.",
+                    explanation: "Ganchos rompen adherencias, neuropercutores estimulan nervios y bandas de flossing liberan el movimiento.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["adhere", "neurop", "flossi", "gancho", "rompen", "estimu", "nervio", "bandas", "libera", "movimi"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Rúbrica de evaluación",
+                    title: "Componentes y propósito de la rúbrica profesional",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "La rúbrica evalúa conocimiento teórico, aplicación de técnicas, higiene, seguridad e imagen profesional", color: "green" },
+                        { text: "La rúbrica prohíbe establecer niveles de puntuación como Excelente o Pobre para calificar el desempeño", color: "red" },
+                        { text: "El proceso de evaluación en rúbrica incluye anamnesis, evaluación física y aplicación de técnicas específicas", color: "green" },
+                        { text: "La rúbrica sirve únicamente para decorar el gabinete sin guiar la técnica ni el trabajo desempeñado", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa las cuatro áreas evaluadas por la rúbrica, sus niveles de calificación y su utilidad práctica.",
+                    explanation: "Definir criterios de higiene, técnica e imagen con niveles claros permite calificar y guiar el desempeño."
+                },
+                {
+                    type: 'text',
+                    badge: "Análisis de resultados",
+                    title: "Ciclo de cinco pasos para interpretar la evaluación",
+                    instruction: "Sintetiza las cinco etapas secuenciales necesarias para analizar, interpretar e informar los resultados evaluativos.",
+                    tutor: "Sigue el orden desde revisar metas y limpiar registros hasta analizar, extraer conclusiones y comunicar hallazgos.",
+                    explanation: "Revisar objetivos, limpiar y analizar datos e interpretar hallazgos permite emitir un informe útil.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["objeti", "datos", "inform", "revisa", "limpia", "analiz", "interp", "hallaz", "permit", "emitir"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: "Límites profesionales",
+                    title: "Diferencia entre valoración masoterapéutica y diagnóstico clínico",
+                    instruction: "Examina por qué la valoración en masoterapia orienta la adaptación de la sesión pero no reemplaza el diagnóstico médico.",
+                    tutor: "Reflexiona sobre a quién corresponde determinar la causa clínica de un síntoma y cuándo derivar.",
+                    explanation: "El diagnóstico clínico compete a un profesional habilitado; la valoración guía si adaptar o suspender la sesión.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["diagno", "habili", "suspen", "clinic", "compet", "profes", "valora", "guia", "adapta", "sesion"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: "Evidencia en lumbalgia",
+                    title: "Alcance real de la revisión Cochrane sobre dolor lumbar",
+                    instruction: "Evalúa por qué el alivio del dolor lumbar tras el masaje no basta para afirmar que se redujo la inflamación.",
+                    tutor: "Analiza los hallazgos de los 25 ensayos respecto a comparadores inactivos y calidad de la evidencia.",
+                    explanation: "Con baja certeza en la evidencia, aliviar el dolor no confirma menor inflamación ni revela el mecanismo.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["certez", "inflam", "mecani", "baja", "eviden", "alivia", "dolor", "confir", "menor", "revela"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Mitos post-ejercicio",
+                    title: "Límites comprobados del masaje deportivo en recuperación",
+                    instruction: "Distingue las tres conclusiones basadas en evidencia sobre el masaje aplicado después del ejercicio físico.",
+                    items: [
+                        { text: "Puede mejorar levemente la flexibilidad y aliviar el dolor muscular de aparición tardía", correct: true },
+                        { text: "No demuestra mejoras directas en la fuerza muscular ni en la resistencia física", correct: true },
+                        { text: "La evidencia disponible no demuestra que acelere la eliminación del lactato tras entrenar", correct: true },
+                        { text: "Repara de forma instantánea todas las fibras rotas y duplica la potencia muscular máxima", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Recuerda que el lactato se reutiliza como energía y que sentir menos dolor no prueba reparación de fibras.",
+                    explanation: "El masaje alivia el dolor tardío y da leve flexibilidad, sin probar mejoras de fuerza ni depurar lactato."
+                },
+                {
+                    type: 'text',
+                    badge: "Selección metodológica",
+                    title: "Riesgos de elegir instrumentos sin validar criterios técnicos",
+                    instruction: "Cuestiona qué problemas surgen al evaluar sin considerar validez, confiabilidad, viabilidad y equilibrio costo-beneficio.",
+                    tutor: "Considera la importancia de revisar literatura previa y alinear las herramientas con el propósito de evaluación.",
+                    explanation: "Sin validez, confiabilidad ni revisión de evidencia, las mediciones distorsionan las decisiones clínicas.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["valide", "confia", "eviden", "revisi", "medici", "distor", "decisi", "clinic", "cuesti", "proble"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Errores en admisión",
+                    title: "Consecuencias de omitir antecedentes en la ficha médica",
+                    instruction: "Completar la frase<br><br>Omitir en la ficha el registro de fiebre, infecciones, ____________ o afecciones tumorales, así como olvidar consultar por ________ o alergias, expone al cliente a riesgos evitables por falta de __________.",
+                    blanks: ["osteoporosis", "fármacos", "prevención"],
+                    tutor: "Recuerda las casillas médicas críticas de la ficha técnica y el rol de la medicación habitual.",
+                    explanation: "Indagar osteoporosis, fármacos y contraindicaciones médicas constituye la base de la prevención segura."
+                },
+                {
+                    type: 'text',
+                    badge: "Comunicación en camilla",
+                    title: "Fallas por ignorar señales verbales y no verbales",
+                    instruction: "Señala qué ocurre cuando el masoterapeuta mantiene presión o velocidad fijas sin observar respiración ni gestos del cliente.",
+                    tutor: "Contempla cómo la observación continua de expresiones faciales y lenguaje corporal previene incomodidad.",
+                    explanation: "Desatender la respiración y el lenguaje corporal impide ajustar la técnica y deteriora la satisfacción.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["respir", "lengua", "ajusta", "desate", "corpor", "impide", "tecnic", "deteri", "satisf", "senala"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Cuidados posteriores inadecuados",
+                    title: "Errores graves al recomendar medidas domiciliarias",
+                    instruction: "Reconoce las tres conductas imprudentes que ponen en riesgo al usuario al finalizar una sesión de masaje.",
+                    items: [
+                        { text: "Sugerir remedios caseros sin derivar cuando aparece un dolor nuevo, intenso o que empeora", correct: true },
+                        { text: "Aplicar frío o calor directo sobre la piel sin colocar una toalla protectora intermedia", correct: true },
+                        { text: "Ignorar la aparición de ardor, dolor o cambio de color cutáneo durante una aplicación térmica", correct: true },
+                        { text: "Verificar el estado de la piel, sensibilidad y circulación antes de seguir indicación médica", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Identifica la falta de derivación ante dolor severo y las fallas de protección térmica en la piel.",
+                    explanation: "Derivar dolor nuevo, interponer una toalla y vigilar ardor o cambio de color evita lesiones cutáneas."
+                },
+                {
+                    type: 'text',
+                    badge: "Sesgos de análisis",
+                    title: "Problemas al interpretar datos sucios o incompletos",
+                    instruction: "Analiza cómo distorsionan las conclusiones los valores atípicos, datos faltantes o sesgos sin contrastar fuentes.",
+                    tutor: "Aborda la etapa de limpieza de datos y el deber de reconocer incertidumbres frente a evaluaciones previas.",
+                    explanation: "No depurar valores atípicos ni reconocer sesgos y limitaciones invalida las conclusiones del servicio.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["atipic", "sesgos", "limita", "depura", "valore", "recono", "invali", "conclu", "servic", "analiz"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Seguimiento del tratamiento",
+                    title: "Evaluación subjetiva frente a evaluación objetiva",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "El seguimiento combina retroalimentación subjetiva del cliente con nuevas evaluaciones objetivas posturales y de movilidad", color: "green" },
+                        { text: "Sentir menos dolor tras entrenar demuestra por sí solo que el rendimiento deportivo se recuperó al cien por ciento", color: "red" },
+                        { text: "La evaluación continua permite modificar técnicas para responder a las necesidades cambiantes del cliente", color: "green" },
+                        { text: "Una vez completado el formulario de admisión inicial nunca vuelve a registrarse ningún cambio posterior", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa la integración entre percepción del usuario, reevaluación objetiva y límites de interpretación.",
+                    explanation: "Integrar datos subjetivos y reevaluación objetiva permite modificar las técnicas con criterio real."
+                },
+                {
+                    type: 'text',
+                    badge: "Gestión de la evaluación",
+                    title: "Consecuencias de redactar informes sin adaptar al público",
+                    instruction: "Juzga por qué un informe evaluativo único y técnico fracasa si no se adapta a clientes, personal o socios.",
+                    tutor: "Reflexiona sobre el último paso de análisis orientado a mejorar servicios, precios, marketing y proyectos.",
+                    explanation: "Adaptar lenguaje y formato a cada público convierte los resultados en acciones de mejora concretas.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["public", "format", "accion", "adapta", "lengua", "convie", "result", "mejora", "concre", "juzga"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: "Alarma post-sesión",
+                    title: "Cliente que reporta dolor nuevo e intenso tras el masaje",
+                    instruction: "Resuelve qué indicación prioritaria debe dar el masoterapeuta si un usuario refiere un dolor agudo que empeora al finalizar.",
+                    tutor: "Orienta la decisión segura antes de recomendar cualquier medida de autocuidado en el domicilio.",
+                    explanation: "Ante dolor nuevo que empeora, debe orientarse al cliente a un profesional de la salud sin medidas caseras.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["profes", "empeor", "casera", "ante", "dolor", "nuevo", "debe", "orient", "client", "salud"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Escenario deportivo",
+                    title: "Corredor que solicita masaje para eliminar ácido láctico",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Se explica al corredor que el masaje puede aliviar levemente el dolor muscular tardío y mejorar flexibilidad", color: "green" },
+                        { text: "Se garantiza al atleta que el masaje acelerará la eliminación total del lactato y reparará sus fibras", color: "red" },
+                        { text: "Se aclara que el lactato puede reutilizarse como fuente de energía y no hay prueba de depuración acelerada", color: "green" },
+                        { text: "Se promete un aumento inmediato y directo de fuerza y resistencia máxima tras una sola sesión", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Confirma qué beneficios reales comunicar al deportista y qué promesas carecen de respaldo.",
+                    explanation: "Informar alivio del dolor tardío y leve flexibilidad sin prometer depurar lactato ni más fuerza es ético."
+                },
+                {
+                    type: 'text',
+                    badge: "Consulta por lumbalgia",
+                    title: "Manejo de expectativas en cliente con dolor lumbar crónico",
+                    instruction: "Precisa cómo encuadrar la sesión y qué objetivos realistas plantear ante un usuario con lumbalgia subaguda.",
+                    tutor: "Abarca el posible alivio a corto plazo observado en estudios y la necesidad de reevaluación clínica si persiste.",
+                    explanation: "Plantear mejoras a corto plazo en dolor y función, registrando avances mediante evaluación continua.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["corto", "funcio", "evalua", "plante", "mejora", "plazo", "dolor", "regist", "avance", "median"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Apoyo psicoemocional",
+                    title: "Usuario con enfermedad médica crónica y alta ansiedad",
+                    instruction: "Puntualiza los tres efectos psicológicos respaldados por la evidencia que favorecen a pacientes con estrés o afecciones médicas.",
+                    items: [
+                        { text: "Reducción de ansiedad, depresión y fatiga documentada en estudios con pacientes oncológicos, con VIH o cardiopatías", correct: true },
+                        { text: "Aumento de serotonina y dopamina junto con disminución de cortisol y adrenalina circulantes", correct: true },
+                        { text: "Promoción de relajación, atención plena y autocuidado orientados a mejorar la calidad de vida", correct: true },
+                        { text: "Curación definitiva de enfermedades virales o tumorales sustituyendo el tratamiento médico", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa el alivio de ansiedad/depresión, el cambio neurohormonal y el bienestar por relajación.",
+                    explanation: "Reducir ansiedad y cortisol promoviendo autocuidado mejora la calidad de vida sin sustituir al médico."
+                },
+                {
+                    type: 'text',
+                    badge: "Admisión con factores médicos",
+                    title: "Paciente con osteoporosis, hernia discal y alergia a productos",
+                    instruction: "Dictamina qué datos de la ficha de masaje condicionan la elección de maniobras y tópicos en esta primera consulta.",
+                    tutor: "Contempla el riesgo óseo ante presiones intensas, la irradiación discal y la tolerancia cutánea a lubricantes.",
+                    explanation: "Registrar osteoporosis, hernia de disco y si es alérgico exige adaptar presión, postura y productos.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["osteop", "hernia", "alergi", "regist", "disco", "exige", "adapta", "presio", "postur", "produc"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Restricción miofascial",
+                    title: "Deportista con adherencias y limitación de rango articular",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Los ganchos terapéuticos pueden emplearse para romper adherencias en tejidos blandos durante liberación miofascial", color: "green" },
+                        { text: "Las bandas de flossing están diseñadas para inmovilizar fracturas expuestas durante seis meses continuos", color: "red" },
+                        { text: "Los neuropercutores aplican percusión de alta frecuencia para estimular la respuesta nerviosa muscular", color: "green" },
+                        { text: "La maderoterapia utiliza exclusivamente descargas eléctricas de alto voltaje en puntos gatillo profundos", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa la utilidad específica de ganchos, bandas elásticas, neuropercutores y madera.",
+                    explanation: "Elegir ganchos para adherencias, neuropercutores nerviosos o flossing elástico responde al hallazgo evaluativo."
+                },
+                {
+                    type: 'text',
+                    badge: "Reacción en camilla",
+                    title: "Cliente que contiene la respiración y tensa el rostro al presionar",
+                    instruction: "Prioriza qué conducta inmediata debe adoptar el masoterapeuta al notar incomodidad no verbal en un punto gatillo.",
+                    tutor: "Evalúa cómo integrar la comunicación verbal directa con el ajuste de intensidad y velocidad.",
+                    explanation: "Consultar de inmediato por la presión y velocidad permite adaptar la maniobra a su tolerancia.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["consul", "presio", "adapta", "inmedi", "veloci", "permit", "maniob", "tolera", "priori", "conduc"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Cuidado térmico indicado",
+                    title: "Paciente con indicación médica de frío o calor en casa",
+                    instruction: "Determina los tres cuidados obligatorios que debe verificar o enseñar el terapeuta cuando el equipo de salud indica terapia térmica.",
+                    items: [
+                        { text: "Considerar el motivo de aplicación, el estado de la piel, la sensibilidad y la circulación local", correct: true },
+                        { text: "Colocar siempre una toalla protectora entre la fuente térmica y la piel del usuario", correct: true },
+                        { text: "Controlar cómo responde la zona y retirar la fuente si surge ardor, dolor o cambio de color", correct: true },
+                        { text: "Mantener hielo o bolsa caliente directo durante dos horas aunque aparezca adormecimiento", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca criterios previos de piel/circulación, barrera con toalla y signos de retiro inmediato.",
+                    explanation: "Proteger con toalla, valorar sensibilidad y retirar ante ardor garantiza un cuidado térmico seguro."
+                },
+                {
+                    type: 'text',
+                    badge: "Supervisión académica",
+                    title: "Evaluación del desempeño práctico de un estudiante de masoterapia",
+                    instruction: "Establece qué cuatro dimensiones clave calificará el instructor mediante una rúbrica durante una sesión simulada.",
+                    tutor: "Explica los cuatro componentes de la rúbrica incluyendo el aspecto ético y la presentación profesional.",
+                    explanation: "Calificar conocimiento teórico, técnicas, higiene e imagen profesional ordena la evaluación práctica.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["teoric", "tecnic", "higien", "califi", "conoci", "imagen", "profes", "ordena", "evalua", "practi"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Mejora del servicio",
+                    title: "Centro de masajes con descenso de clientes recurrentes",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Aplicar encuestas de satisfacción y analizar comentarios ayuda a detectar qué ajustar en el servicio", color: "green" },
+                        { text: "Los resultados de evaluación deben ocultarse para nunca modificar precios, servicios ni estrategias", color: "red" },
+                        { text: "Categorizar comentarios cualitativos permite identificar patrones sobre lo que gustó o no gustó al cliente", color: "green" },
+                        { text: "Es innecesario limpiar errores o datos faltantes antes de calcular promedios de satisfacción", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Considera el análisis temático y estadístico para tomar decisiones de gestión en el centro.",
+                    explanation: "Limpiar encuestas, categorizar opiniones y ajustar servicios eleva la retención y satisfacción del cliente."
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: "Protocolo de admisión",
+                    title: "Pasos para completar el formulario inicial antes de la sesión",
+                    instruction: "Coordina los tres bloques de información que debes recabar en el formulario escrito o verbal previo al masaje.",
+                    items: [
+                        { text: "Datos personales, historial médico y estado de salud actual incluyendo alergias y cirugías", correct: true },
+                        { text: "Nivel actual de dolor, nivel de estrés y áreas específicas de preocupación del cliente", correct: true },
+                        { text: "Expectativas y objetivos buscados para diseñar un plan de tratamiento personalizado", correct: true },
+                        { text: "Calificación final de satisfacción antes de haber comenzado ninguna maniobra manual", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Selecciona antecedentes médicos, estado sintomático actual y expectativas para el plan.",
+                    explanation: "Recabar historial médico, nivel de dolor y expectativas permite diseñar un plan personalizado."
+                },
+                {
+                    type: 'text',
+                    badge: "Exploración física ordenada",
+                    title: "Secuencia de postura, movilidad articular y resistencia",
+                    instruction: "Instruye cómo ejecutar paso a paso la valoración postural y las pruebas de movilidad activa, pasiva, asistida y resistencia.",
+                    tutor: "Detalla el orden desde observar asimetrías en pie hasta pedir movimiento libre, asistirlo y oponer fuerza.",
+                    explanation: "Evaluar alineación postural, probar movilidad en sus tres variantes y medir resistencia completa el examen.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["postur", "movili", "resist", "evalua", "alinea", "probar", "tres", "varian", "medir", "comple"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Exploración táctil",
+                    title: "Ejecución práctica de palpación, percusión y presión",
+                    instruction: "Completar la frase<br><br>En la exploración manual, la _________ evalúa calidad tisular y puntos gatillo, la _________ aplica golpeteos rítmicos para estimular circulación, y la _______ sostenida detecta bandas de tensión.",
+                    blanks: ["palpación", "percusión", "presión"],
+                    tutor: "Recuerda la función específica de cada una de las tres técnicas manuales de evaluación.",
+                    explanation: "Combinar palpación tisular, percusión rítmica y presión focalizada mapea las áreas a tratar."
+                },
+                {
+                    type: 'traffic',
+                    badge: "Control en tiempo real",
+                    title: "Comunicación y ajuste continuo durante la sesión",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Durante la sesión se solicita retroalimentación sobre presión, temperatura, velocidad y técnica empleada", color: "green" },
+                        { text: "El terapeuta debe mantener silencio absoluto aunque note que el paciente contiene la respiración por dolor", color: "red" },
+                        { text: "Observar expresiones faciales y lenguaje corporal permite adaptar intensidad y duración al instante", color: "green" },
+                        { text: "Si una maniobra resulta molesta debe aumentarse su velocidad y fuerza sin consultar al usuario", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa los cuatro parámetros a consultar en voz alta y las señales no verbales a vigilar.",
+                    explanation: "Consultar por presión y velocidad mientras se vigila el lenguaje corporal optimiza la sesión en vivo."
+                },
+                {
+                    type: 'text',
+                    badge: "Manejo de instrumentos",
+                    title: "Aplicación práctica de Cool Roller, maderoterapia y flossing",
+                    instruction: "Prescribe cómo seleccionar y aplicar los instrumentos complementarios según el tejido blando y objetivo clínico.",
+                    tutor: "Abarca el uso ergonómico de frío-calor, herramientas de madera, ganchos miofasciales y vendaje elástico.",
+                    explanation: "Aplicar rodillos térmicos, maderoterapia o bandas elásticas según la restricción potencia el abordaje.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["rodill", "madero", "bandas", "aplica", "termic", "elasti", "segun", "restri", "potenc", "aborda"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Cierre de la sesión",
+                    title: "Protocolo de registro final y evaluación de satisfacción",
+                    instruction: "Compila las tres acciones obligatorias que el masoterapeuta debe ejecutar al concluir la sesión de masaje.",
+                    items: [
+                        { text: "Preguntar qué cambió, qué siguió igual y si apareció alguna molestia nueva tras la atención", correct: true },
+                        { text: "Entregar un resumen de objetivos, técnicas aplicadas y resultados obtenidos durante la sesión", correct: true },
+                        { text: "Pedir que califique su satisfacción con escala o cuestionario solicitando comentarios de mejora", correct: true },
+                        { text: "Guardar en blanco la ficha sin anotar la evolución ni planificar el seguimiento futuro", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca las preguntas de cambio, el resumen de sesión y la encuesta de satisfacción.",
+                    explanation: "Registrar qué cambió, resumir resultados y medir satisfacción cierra profesionalmente la consulta."
+                },
+                {
+                    type: 'text',
+                    badge: "Guía de autocuidado térmico",
+                    title: "Pasos para aplicar frío o calor de forma segura",
+                    instruction: "Guía al paciente sobre cómo colocar y vigilar una fuente térmica en casa cuando cuenta con indicación de salud.",
+                    tutor: "Ordena la revisión previa de piel y circulación, la barrera física protectora y los signos de suspensión.",
+                    explanation: "Revisar sensibilidad, interponer una toalla y retirar ante cambio de color o ardor evita quemaduras.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["toalla", "sensib", "color", "revisa", "interp", "retira", "ante", "cambio", "ardor", "evita"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Procesamiento de datos",
+                    title: "Organización, limpieza y análisis de registros evaluativos",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Los datos cuantitativos y cualitativos se ordenan según objetivos, corrigiendo errores o valores faltantes", color: "green" },
+                        { text: "Los promedios y porcentajes se utilizan únicamente para analizar respuestas cualitativas abiertas sin números", color: "red" },
+                        { text: "El análisis temático codifica y agrupa datos cualitativos mientras los gráficos facilitan comunicar hallazgos", color: "green" },
+                        { text: "Interpretar resultados exige ignorar toda limitación o incertidumbre para parecer más convincente", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Considera la diferencia entre análisis estadístico cuantitativo y codificación temática cualitativa.",
+                    explanation: "Depurar datos, calcular promedios cuantitativos y codificar temas permite una interpretación rigurosa."
+                },
+                {
+                    type: 'text',
+                    badge: "Elaboración de informe",
+                    title: "Redacción y uso estratégico de los resultados obtenidos",
+                    instruction: "Desglosa cómo preparar el informe final de evaluación y aplicarlo para mejorar la práctica profesional.",
+                    tutor: "Enseña a destacar conclusiones y recomendaciones ajustando lenguaje y formato según quien lo lea.",
+                    explanation: "Redactar una síntesis con tono adecuado al destinatario orienta la estrategia de servicios y mejoras.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["sintes", "tono", "estrat", "redact", "adecua", "destin", "orient", "servic", "mejora", "desglo"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Implementación de rúbrica",
+                    title: "Pasos para aplicar una rúbrica en la práctica masoterapéutica",
+                    instruction: "Reúne los tres pasos operativos necesarios para utilizar correctamente una rúbrica de evaluación en masoterapia.",
+                    items: [
+                        { text: "Definir con claridad qué aspectos teóricos, técnicos, higiénicos y éticos se evaluarán", correct: true },
+                        { text: "Establecer criterios de evaluación y niveles de puntuación graduados para cada desempeño", correct: true },
+                        { text: "Utilizar la rúbrica tanto para guiar la ejecución técnica como para calificar el trabajo final", correct: true },
+                        { text: "Aplicar puntuaciones arbitrarias sin criterios definidos ni retroalimentación al evaluado", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa la definición de aspectos, el diseño de criterios/escalas y el doble uso orientador-evaluador.",
+                    explanation: "Definir aspectos, fijar criterios graduados y guiar la técnica consolida la excelencia profesional."
+                }
+            ]
+        };
 
-    // ===================== SÍNTESIS =====================
-    sintesis: [
-        {
-            type: 'text',
-            badge: 'Técnicas evaluativas',
-            title: 'Concepto general',
-            instruction: 'Explica qué se entiende por técnicas evaluativas en masoterapia aplicada.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('evaluativas') || v.includes('masoterapia')) c++;
-                if (v.includes('aplicada') || v.includes('paciente') || v.includes('efectiva')) c++;
-                return c >= 2;
-            },
-            tutor: 'Pensá en valorar al paciente antes, durante y después.',
-            explanation: 'Las técnicas evaluativas en masoterapia aplicada son métodos que permiten valorar el estado del paciente antes, durante y después del tratamiento, con el fin de establecer un diagnóstico adecuado y planificar una intervención efectiva.'
-        },
-        {
-            type: 'text',
-            badge: 'Evaluación inicial',
-            title: 'Importancia',
-            instruction: 'Explica por qué la evaluación inicial es fundamental en la práctica de la masoterapia.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('evaluaci')) c++;
-                if (v.includes('inicial') || v.includes('fundamental')) c++;
-                if (v.includes('permite') || v.includes('estado') || v.includes('personalizado')) c++;
-                return c >= 2;
-            },
-            tutor: 'Pensá en prevención y planificación.',
-            explanation: 'La evaluación inicial es fundamental porque permite conocer el estado de salud del paciente, identificar contraindicaciones y diseñar un plan de masaje seguro y personalizado.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Evaluación inicial',
-            title: 'Componentes',
-            instruction: 'Marcá los componentes que forman parte de la evaluación inicial.',
-            items: [
-                { text: 'Anamnesis', correct: true },
-                { text: 'Observación postural', correct: true },
-                { text: 'Palpación', correct: true },
-                { text: 'Elección aleatoria de maniobras', correct: false }
-            ],
-            tutor: 'Pensá en recopilación de información.',
-            explanation: 'La evaluación inicial integra distintos métodos para conocer al paciente de manera global.'
-        },
-        {
-            type: 'text',
-            badge: 'Anamnesis',
-            title: 'Función',
-            instruction: 'Explica para qué sirve la anamnesis dentro de la evaluación en masoterapia.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('anamnesis') || v.includes('recopilar')) c++;
-                if (v.includes('informaci') || v.includes('historial') || v.includes('estilo') || v.includes('tratamiento')) c++;
-                return c >= 2;
-            },
-            tutor: 'Pensá en preguntas clave.',
-            explanation: 'La anamnesis sirve para recopilar información sobre el historial médico, el dolor, el estilo de vida y los objetivos del paciente, orientando el tratamiento de forma adecuada.'
-        },
-        {
-    type: 'blanks',
-    badge: 'Observación y palpación',
-    title: 'Completar conceptos',
-    instruction: 
-        'Completá las frases.<br><br>' +
-        '1. La observación postural permite detectar __________ y asimetrías.<br>' +
-        '2. La palpación evalúa la tensión y la calidad de los __________.<br>',
-    blanks: ['desequilibrios', 'tejidos'],
-    tutor: 'Pensá en análisis visual y táctil..',
-    explanation: 'La observación y la palpación aportan información clave para el diagnóstico.'
-},
-        {
-            type: 'text',
-            badge: 'Técnicas manuales',
-            title: 'Evaluación',
-            instruction: 'Explica qué se evalúa mediante las técnicas manuales de evaluación..',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('manuales') || v.includes('permiten')) &&
-                    (v.includes('evaluar') || v.includes('muscular') || v.includes('articular') || v.includes('funcionalidad'))
-                );
-            },
-            tutor: 'Pensá en la respuesta de los tejidos',
-            explanation: 'Las técnicas manuales permiten evaluar la tensión muscular, la movilidad articular y la funcionalidad de los tejidos mediante el contacto directo con el cuerpo del paciente.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Técnicas evaluativas',
-            title: 'Identificación',
-            instruction: 'Seleccioná técnicas manuales utilizadas en la evaluación en masoterapia.',
-            items: [
-                { text: 'Palpación', correct: true },
-                { text: 'Aplicación de aceites', correct: false },
-                { text: 'Percusión', correct: true },
-                { text: 'Prueba de movilidad', correct: true }
-            ],
-            tutor: 'Pensá en evaluación, no en tratamiento.',
-            explanation: 'Estas técnicas permiten valorar el estado funcional del paciente.'
-        },
-        {
-            type: 'text',
-            badge: 'Evaluación del tratamiento',
-            title: 'Seguimiento',
-            instruction: 'Explica por qué es importante evaluar la respuesta del paciente durante el tratamiento.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('Evaluar') || v.includes('respuesta') || v.includes('paciente')) c++;
-                if (v.includes('tratamiento') || v.includes('permite') || v.includes('intensidad') || v.includes('eficacia')) c++;
-                return c >= 2;
-            },
-            tutor: 'Pensá en los ajustes necesarios.',
-            explanation: 'Evaluar la respuesta del paciente durante el tratamiento permite adaptar las técnicas, ajustar la intensidad y mejorar la eficacia de la intervención terapéutica.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Conceptos básicos',
-            title: 'Técnicas evaluativas',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La evaluación se realiza solo al final del tratamiento', color: 'red' },
-                { text: 'La anamnesis forma parte de la evaluación inicial', color: 'green' },
-                { text: 'La palpación aporta información sobre los tejidos', color: 'green' }
-            ],
-            tutor: 'Evaluar es parte del tratamiento.',
-            explanation: 'Las técnicas evaluativas acompañan todo el proceso terapéutico.'
-        },
-        {
-            type: 'text',
-            badge: 'Síntesis general',
-            title: 'Evaluación en masoterapia',
-            instruction: 'Integra los conceptos de evaluación inicial, técnicas manuales y seguimiento en la masoterapia aplicada.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('masoterapia') || v.includes('aplicada')) &&
-                    (v.includes('evaluaci') || v.includes('continua') || v.includes('paciente'))
-                );
-            },
-            tutor: 'Pensá en proceso continuo.',
-            explanation: 'La masoterapia aplicada se basa en una evaluación continua que incluye anamnesis, observación, palpación y seguimiento, permitiendo un abordaje seguro, eficaz y centrado en el paciente.'
-        }
-    ],
-
-    // ===================== ANÁLISIS =====================
-    analisis: [
-        {
-            type: 'text',
-            badge: 'Técnicas evaluativas',
-            title: 'Análisis del proceso',
-            instruction: 'Analizá por qué las técnicas evaluativas son fundamentales para una práctica segura de la masoterapia.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('evaluativas') || v.includes('fundamental')) &&
-                    (v.includes('permiten') || v.includes('identificar') || v.includes('estado') || v.includes('paciente') || v.includes('posibilidad'))
-                );
-            },
-            tutor: 'Pensá en prevención y toma de decisiones.',
-            explanation: 'Las técnicas evaluativas son fundamentales porque permiten identificar el estado del paciente, prevenir riesgos y planificar una intervención adecuada, reduciendo la posibilidad de errores o lesiones.'
-        },
-        {
-            type: 'text',
-            badge: 'Evaluación clínica',
-            title: 'Rol del dolor',
-            instruction: 'Analizá por qué la evaluación inicial no puede omitirse antes de aplicar maniobras de masaje.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('evaluaci') || v.includes('inicial') || v.includes('omitirse')) &&
-                    v.includes('aporta') &&
-                    (v.includes('esencial') || v.includes('estado') || v.includes('contraindicaciones'))
-                );
-            },
-            tutor: 'Pensá en información previa.',
-            explanation: 'La evaluación inicial no puede omitirse porque aporta información esencial sobre el estado físico del paciente, posibles contraindicaciones y necesidades específicas que guían la intervención terapéutica.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Consecuencias',
-            title: 'Falta de evaluación',
-            instruction: 'Marcá las consecuencias posibles de una evaluación incompleta o incorrecta.',
-            items: [
-                { text: 'Aplicación inadecuada de técnicas', correct: true },
-                { text: 'Riesgo para el paciente', correct: true },
-                { text: 'Resultados terapéuticos deficientes', correct: true },
-                { text: 'Mejor adaptación del tratamiento', correct: false }
-            ],
-            tutor: 'Pensá en el impacto negativo.',
-            explanation: 'Una evaluación deficiente compromete la seguridad y la eficacia del tratamiento.'
-        },
-        {
-            type: 'text',
-            badge: 'Anamnesis',
-            title: 'Análisis funcional',
-            instruction: 'Analizá la importancia de la anamnesis en la comprensión integral del paciente.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('anamnesis') || v.includes('permite')) &&
-                    (v.includes('conocer') || v.includes('contexto')) &&
-                    (v.includes('antecedentes') || v.includes('paciente') || v.includes('decisiones'))
-                );
-            },
-            tutor: 'Pensá en conocer a la persona.',
-            explanation: 'La anamnesis permite conocer el contexto de salud, antecedentes y hábitos del paciente, aportando una visión integral que orienta las decisiones terapéuticas.'
-        },
-        {
-    type: 'blanks',
-    badge: 'Análisis conceptual',
-    title: 'Completar ideas',
-    instruction: 
-        'Completá las frases.<br><br>' +
-        '1. La anamnesis permite obtener __________ relevante del paciente.<br>' +
-        '2. La evaluación adecuada mejora la __________ del tratamiento.<br>',
-    blanks: ['información', 'eficacia'],
-    tutor: 'Pensá en datos y resultados.',
-    explanation: 'La información obtenida en la evaluación impacta directamente en la calidad del abordaje terapéutico.'
-},
-        {
-            type: 'text',
-            badge: 'Observación y palpación',
-            title: 'Análisis crítico',
-            instruction: 'Analizá por qué la observación y la palpación deben complementarse en la evaluación.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('observaci') || v.includes('palpaci')) &&
-                    (v.includes('complementan') || v.includes('aporta') || v.includes('visual') || v.includes('informaci') || v.includes('estado'))
-                );
-            },
-            tutor: 'Pensá en visión global.',
-            explanation: 'La observación y la palpación se complementan porque una aporta información visual y la otra información táctil, permitiendo una evaluación más completa y precisa del estado del paciente.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Evaluación integral',
-            title: 'Componentes',
-            instruction: 'Seleccioná los componentes indispensables de una evaluación integral en masoterapia.',
-            items: [
-                { text: 'Anamnesis', correct: true },
-                { text: 'Observación', correct: true },
-                { text: 'Elección automática de maniobras', correct: false },
-                { text: 'Palpación', correct: true }
-            ],
-            tutor: 'Pensá en el proceso completo.',
-            explanation: 'La evaluación integral combina distintas herramientas para una correcta toma de decisiones'
-        },
-        {
-            type: 'text',
-            badge: 'Seguimiento',
-            title: 'Análisis terapéutico',
-            instruction: 'Analizá por qué el seguimiento del paciente es parte de las técnicas evaluativas.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('seguimiento') || v.includes('permite') || v.includes('evaluar')) &&
-                    (v.includes('paciente') || v.includes('ajustar') || v.includes('tratamiento') || v.includes('respuesta'))
-                );
-            },
-            tutor: 'Pensá en proceso continuo.',
-            explanation: 'El seguimiento permite evaluar la evolución del paciente, ajustar el tratamiento según la respuesta obtenida y mejorar la eficacia terapéutica a lo largo del tiempo.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Juicio crítico',
-            title: 'Técnicas evaluativas',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La palpación aporta información sobre los tejidos', color: 'green' },
-                { text: 'El seguimiento permite ajustar la intervención', color: 'green' },
-                { text: 'La evaluación solo se realiza antes del tratamiento', color: 'red' }
-            ],
-            tutor: 'Evaluar es un proceso continuo.',
-            explanation: 'El análisis crítico refuerza que la evaluación acompaña todo el tratamiento.'
-        },
-        {
-            type: 'text',
-            badge: 'Síntesis crítica',
-            title: 'Práctica responsable',
-            instruction: 'Fundamenta por qué el análisis crítico de las técnicas evaluativas es clave en la masoterapia.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('anali') || v.includes('permite')) &&
-                    (v.includes('evaluativas') || v.includes('clave') || v.includes('tratamiento'))
-                );
-            },
-            tutor: 'Pensá en práctica profesional.',
-            explanation: 'El analisis crítico de las técnicas evaluativas es clave porque permite aplicar la masoterapia de forma responsable, segura y eficaz, adaptando el tratamiento a cada paciente y a su evolución.'
-        }
-    ],
-
-    // ===================== ESCENARIOS =====================
-    escenarios: [
-        {
-            type: 'text',
-            badge: 'Escenario de consulta',
-            title: 'Primera entrevista',
-            instruction: 'Describí la situación y explica por qué la anamnesis es clave en el primer contacto con el paciente.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    v.includes('anamnesis') ||
-                    (
-                        (v.includes('clave') || v.includes('permite') || v.includes('antecedentes')) &&
-                        (v.includes('salud') || v.includes('motivo') || v.includes('consulta')) &&
-                        (v.includes('objetivos') || v.includes('paciente') || v.includes('aportando') || v.includes('adecuada'))
-                    )
-                );
-            },
-            tutor: 'Pensá en conocer antecedentes y objetivos.',
-            explanation: 'La anamnesis es clave porque permite conocer antecedentes de salud, el motivo de consulta y los objetivos del paciente, aportando información esencial para una intervención segura y adecuada.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Análisis del escenario',
-            title: 'Evaluación inicial',
-            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La anamnesis forma parte de la evaluación inicial', color: 'green' },
-                { text: 'La evaluación puede omitirse si el dolor es leve', color: 'red' },
-                { text: 'La evaluación orienta el tratamiento', color: 'green' }
-            ],
-            tutor: 'Evaluar siempre es parte del cuidado.',
-            explanation: 'El escenario refuerza la importancia de evaluar en toda situación.'
-        },
-        {
-            type: 'text',
-            badge: 'Escenario observacional',
-            title: 'Postura del paciente',
-            instruction: 'Analizá la situación y explicá qué información puede obtenerse al observar la postura del paciente.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('observaci') || v.includes('postura')) &&
-                    (v.includes('permite') || v.includes('identificar') || v.includes('tratamiento'))
-                );
-            },
-            tutor: 'Pensá en señales visibles.',
-            explanation: 'La observación postural permite identificar asimetrías, compensaciones y posibles zonas de sobrecarga que orientan la evaluación y el tratamiento.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Lectura del caso',
-            title: 'Datos observables',
-            instruction: 'Marcá los datos que pueden identificarse mediante la observación.',
-            items: [
-                { text: 'Asimetrías corporales', correct: true },
-                { text: 'Preferencias personales', correct: false },
-                { text: 'Posturas antálgicas', correct: true },
-                { text: 'Gestos de dolor', correct: true }
-            ],
-            tutor: 'Pensá en lo visible.',
-            explanation: 'La observación aporta información relevante sin contacto físico.'
-        },
-        {
-            type: 'text',
-            badge: 'Escenario táctil',
-            title: 'Palpación evaluativa',
-            instruction: 'Explica por qué la palpación es necesaria en este escenario.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('palpac') || v.includes('necesaria') || v.includes('permite')) &&
-                    (v.includes('evaluar') || v.includes('calidad') || v.includes('visibles'))
-                );
-            },
-            tutor: 'Pensá en información manual.',
-            explanation: 'La palpación es necesaria porque permite evaluar la calidad de los tejidos, detectar tensiones, contracturas o cambios de temperatura que no siempre son visibles.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Evaluación del caso',
-            title: 'Palpación',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La palpación aporta información sobre los tejidos', color: 'green' },
-                { text: 'La palpación no influye en el tratamiento', color: 'red' },
-                { text: 'La palpación ayuda a localizar zonas de tensión', color: 'green' }
-            ],
-            tutor: 'Las manos también evalúan.',
-            explanation: 'El escenario refuerza el valor de la palpación en la evaluación.'
-        },
-        {
-            type: 'text',
-            badge: 'Escenario de seguimiento',
-            title: 'Evolución del paciente',
-            instruction: 'Analizá cómo la medición del dolor ayuda a evaluar la evolución del tratamiento.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('seguimiento') || v.includes('permite')) &&
-                    (v.includes('comparar') || v.includes('estado') || v.includes('paciente') || v.includes('respuesta'))
-                );
-            },
-            tutor: 'Pensá en comparar antes y después.',
-            explanation: 'El seguimiento permite comparar el estado inicial con los cambios observados, evaluar la evolución del paciente y ajustar el tratamiento según la respuesta obtenida.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Herramientas de control',
-            title: 'Seguimiento terapéutico',
-            instruction: 'Seleccioná herramientas utilizadas para el seguimiento del paciente.',
-            items: [
-                { text: 'Escalas de dolor', correct: true },
-                { text: 'Suposiciones sin registro', correct: false },
-                { text: 'Observación continua', correct: true },
-                { text: 'Palpación', correct: true }
-            ],
-            tutor: 'Pensá en registro y control',
-            explanation: 'El seguimiento requiere herramientas objetivas y sistemáticas.'
-        },
-        {
-            type: 'text',
-            badge: 'Escenario integral',
-            title: 'Toma de decisiones',
-            instruction: 'Explica cómo integrar anamnesis, observación y palpación para decidir la intervención.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('Integrar') || v.includes('permite')) &&
-                    (v.includes('estado') || v.includes('completa') || v.includes('comprender')) &&
-                    (v.includes('paciente') || v.includes('tomar') || v.includes('seguras'))
-                );
-            },
-            tutor: 'Pensá en la visión global del paciente.',
-            explanation: 'Integrar estas técnicas permite comprender el estado del paciente de forma completa y tomar decisiones terapéuticas adecuadas y seguras.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Cierre del bloque',
-            title: 'Escenarios evaluativos',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La observación no aporta información', color: 'red' },
-                { text: 'La palpación guía la intervención', color: 'green' },
-                { text: 'La evaluación es parte del proceso terapéutico', color: 'green' }
-            ],
-            tutor: 'Evaluar bien orienta toda la práctica.',
-            explanation: 'Los escenarios reflejan cómo las técnicas evaluativas guían una masoterapia segura y eficaz.'
-        }
-    ],
-
-    // ===================== PRÁCTICA =====================
-    practica: [
-        {
-            type: 'checklist',
-            badge: 'Preparación evaluativa',
-            title: 'Inicio de la sesión',
-            instruction: 'Marca las acciones necesarias antes de comenzar una sesión de masoterapia desde el enfoque evaluativo.',
-            items: [
-                { text: 'Aplicar maniobras sin evaluación', correct: false },
-                { text: 'Realizar anamnesis', correct: true },
-                { text: 'Observar la postura del paciente', correct: true },
-                { text: 'Registrar el motivo de consulta', correct: true }
-            ],
-            tutor: 'Pensá en evaluación previa.',
-            explanation: 'La preparación evaluativa permite una intervención segura y orientada.'
-        },
-        {
-            type: 'text',
-            badge: 'Práctica clínica',
-            title: 'Anamnesis aplicada',
-            instruction: 'Explica cómo se aplica la anamnesis en una sesión de masoterapia.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('anamnesis') || v.includes('aplica') || v.includes('mediante') || v.includes('preguntas')) &&
-                    (v.includes('dirigidas') || v.includes('permiten') || v.includes('antecedentes') || v.includes('tratamiento'))
-                );
-            },
-            tutor: 'Pensá en diálogo inicial.',
-            explanation: 'La anamnesis se aplica mediante preguntas dirigidas que permiten conocer antecedentes de salud, motivo de consulta y objetivos del paciente, orientando la planificación del tratamiento.'
-        },
-        {
-    type: 'blanks',
-    badge: 'Aplicación práctica',
-    title: 'Completar conceptos',
-    instruction: 
-        'Completá las frases.<br><br>' +
-        '1. La observación postural permite detectar __________ corporales.<br>' +
-        '2. La palpación evalúa la __________ de los tejidos.<br>',
-    blanks: ['asimetrías', 'calidad'],
-    tutor: 'Pensá en análisis visual y táctil.',
-    explanation: 'La observación y la palpación complementan la evaluación del paciente.'
-},
-        {
-            type: 'traffic',
-            badge: 'Evaluación práctica',
-            title: 'Técnicas evaluativas',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La anamnesis forma parte de la evaluación', color: 'green' },
-                { text: 'La palpación no aporta información relevante', color: 'red' },
-                { text: 'La observación ayuda a planificar el tratamiento', color: 'green' }
-            ],
-            tutor: 'Evaluar es el primer paso terapéutico.',
-            explanation: 'Las técnicas evaluativas orientan la intervención desde el inicio.'
-        },
-        {
-            type: 'text',
-            badge: 'Práctica manual',
-            title: 'Palpación evaluativa',
-            instruction: 'Explica por qué la palpación debe realizarse de manera progresiva y consciente.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('palpac') || v.includes('progresiva')) &&
-                    (v.includes('consciente') || v.includes('respetar') || v.includes('sensibilidad') || v.includes('innecesarias'))
-                );
-            },
-            tutor: 'Pensá en percepción manual.',
-            explanation: 'La palpación debe ser progresiva y consciente para respetar la sensibilidad del paciente, obtener información precisa del tejido y evitar generar molestias innecesarias.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Evaluación integral',
-            title: 'Componentes prácticos',
-            instruction: 'Seleccioná los componentes que deben integrarse durante la evaluación práctica.',
-            items: [
-                { text: 'Anamnesis', correct: true },
-                { text: 'Aplicación automática de maniobras', correct: false },
-                { text: 'Observación', correct: true },
-                { text: 'Palpación', correct: true }
-            ],
-            tutor: 'Pensá en el proceso completo.',
-            explanation: 'La evaluación integral combina distintas herramientas antes de intervenir.'
-        },
-        {
-            type: 'text',
-            badge: 'Aplicación terapéutica',
-            title: 'Ajustes durante la sesión',
-            instruction: 'Analizá por qué es importante realizar ajustes durante la sesión según la respuesta del paciente.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('importante') || v.includes('realizar') || v.includes('ajustes')) &&
-                    (v.includes('respuesta') || v.includes('paciente') || v.includes('garantiza') || v.includes('comodidad'))
-                );
-            },
-            tutor: 'Pensá en escucha corporal.',
-            explanation: 'Es importante realizar ajustes porque la respuesta del paciente puede variar, y adaptar la intervención garantiza mayor seguridad, comodidad y eficacia terapéutica.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Práctica consciente',
-            title: 'Evaluación continua',
-            instruction: 'Indica si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La evaluación continúa durante toda la sesión', color: 'green' },
-                { text: 'La respuesta del paciente guía el tratamiento', color: 'green' },
-                { text: 'La técnica no debe modificarse', color: 'red' }
-            ],
-            tutor: 'Escuchar al cuerpo mejora la intervención.',
-            explanation: 'La evaluación continua permite una práctica más segura y eficaz.'
-        },
-        {
-            type: 'text',
-            badge: 'Integración práctica',
-            title: 'Proceso evaluativo',
-            instruction: 'Explica cómo integrar anamnesis, observación y palpación en una sesión práctica de masoterapia.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('integrar') || v.includes('iniciar') || v.includes('implica')) &&
-                    (v.includes('anamnesis') || v.includes('continuar') || v.includes('informaci')) &&
-                    (v.includes('personalizada'))
-                );
-            },
-            tutor: 'Pensá en la secuencia de trabajo.',
-            explanation: 'Integrar estas técnicas implica iniciar con anamnesis, continuar con observación y palpación, y utilizar la información obtenida para planificar y ajustar el tratamiento de forma personalizada.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Cierre práctico',
-            title: 'Aprendizajes fundamentales',
-            instruction: 'Marcá los aprendizajes clave de las técnicas evaluativas en masoterapia',
-            items: [
-                { text: 'La observación es opcional', correct: false },
-                { text: 'La evaluación guía el tratamiento', correct: true },
-                { text: 'La palpación aporta información relevante', correct: true },
-                { text: 'La anamnesis es parte del proceso', correct: true }
-            ],
-            tutor: 'Pensá en práctica responsable.',
-            explanation: 'La práctica consolida un abordaje evaluativo consciente, seguro y eficaz.'
-        }
-    ]
-};
-
-        let currentModule = '';
+let currentModule = '';
         let currentIndex = 0;
         let attemptCount = 0;
         let lastAudioModule = null;
@@ -1227,10 +1187,27 @@ const modules = {
             } else if (data.type === 'blanks') {
                 const inputs = document.querySelectorAll('.fill-input');
                 let hits = 0;
+                let usedAnswers = [];
                 inputs.forEach(inp => {
-                    const v = normalizar(inp.value);
-                    const ans = normalizar(inp.dataset.ans);
-                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
                 });
                 isCorrect = (hits === data.blanks.length);
             } else if (data.type === 'traffic') {
